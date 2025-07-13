@@ -21,9 +21,9 @@ _手順は[1. シンプルなデプロイ](01-simply.md)とほとんど同じで
     - `servicedef.yaml`: `/src/deploy/ecs/simple/servicedef.yaml`からコピーして、`serviceName`を変更
     - `taskdef.yaml`: `/src/deploy/ecs/simple/taskdef.yaml`からコピーして、`family`を変更
 - **AWS Lambda**向け:
-  - あなたのイメージを利用して関数をCanaryリリースしていきます。
-  - `lambda/canary/`を以下のように編集してください。
-    - `function.yaml`: `/src/deploy/lambda/simple/function.yaml`からコピーして、`name`を変更
+  - Canaryデプロイ戦略を使用してPythonソースコードから関数を作成します。
+  - `lambda/canary/function.yaml`を編集: `role`フィールドを編集してください。
+  - **ZIPファイルを手動でビルドやアップロードする必要はありません。PipeCDが自動的に関数をパッケージ化してデプロイします。**
 - **Terraform**向け:
   - ファイルをローカルに生成していきます。plan->承認->applyのパイプラインを構築します。
   - `terraform/plan-approval-apply/`の下記の箇所を編集してください。
