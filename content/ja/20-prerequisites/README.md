@@ -2,7 +2,7 @@
 
 このチュートリアルを実施するにあたって、事前に下記が必要となります。
 
-- [docker-compose](https://docs.docker.com/compose/install/): `docker-compose up`を実行できること
+- Control Plane の構築には、[docker-compose](https://docs.docker.com/compose/install/) または Helm 3.8 以上と `kubectl`、ローカルの Kubernetes クラスターを用意してください。
 - `git`: `git clone`と`git push`をあなたのGitHubリポジトリに対して実行できること
 - 下記の中から1つ。どこにデプロイするかによって選んでください。
   - **Kubernetes**向け:
