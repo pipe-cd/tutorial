@@ -2,7 +2,7 @@
 
 To perform this tutorial, you need the following:
 
-- [docker-compose](https://docs.docker.com/compose/install/): You can execute `docker-compose up`.
+- For the control plane, choose either [docker-compose](https://docs.docker.com/compose/install/) or Helm 3.8+ with `kubectl` and a local Kubernetes cluster.
 - `git`: You can execute `git clone` and `git push` to your repositories on GitHub.
 - At least one of the following. It depends on where you deploy.
   - for **Kubernetes**:

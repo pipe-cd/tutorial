@@ -1,8 +1,8 @@
 # 2. Control Planeの構築
 
-このページでは、`docker-compose`を用いて、Control Planeをローカルに構築していきます。
+**Docker Compose** または **Helm** のどちらかを選んでください。同じ `tutorial` プロジェクト名とローカルポートを使うため、同時には実行しないでください。
 
-## インストール
+## Docker Compose
 
 1. 下記のコマンドを、ローカルの`src/install/control-plane/docker-compose.yaml`に対して実行します。
     ```sh
@@ -23,6 +23,35 @@
     pipecd-server-1   | grpc server is running on [::]:9081
     pipecd-server-1   | start running http server on :9082
     ```
+
+## Helm
+
+`kubectl` の接続先がローカルの検証用クラスターであることを確認します。
+クローンしたチュートリアルのリポジトリのルートで、以下のコマンドを実行します。
+クイックスタート用の設定に、チュートリアルの Control Plane の設定と MySQL のデータベース名を指定します。
+
+```sh
+helm install pipecd oci://ghcr.io/pipe-cd/chart/pipecd --version v0.50.1 \
+  --namespace pipecd-tutorial --create-namespace --wait \
+  -f https://raw.githubusercontent.com/pipe-cd/pipecd/v0.50.1/quickstart/control-plane-values.yaml \
+  --set-file config.data=src/install/control-plane/volume/pipecd-config/control-plane.yaml \
+  --set mysql.database=tutorial --set service.type=ClusterIP
+```
+
+クラスター内でゲートウェイ、サーバー、MySQL、MinIO が起動します。
+コンソールにはゲートウェイのポートを、ローカルの Piped にはサーバーのポートを転送します。
+以下のコマンドを別々のターミナルで実行し、チュートリアルが終わるまで起動したままにしてください。
+
+```sh
+kubectl -n pipecd-tutorial port-forward svc/pipecd 8080
+```
+
+```sh
+kubectl -n pipecd-tutorial port-forward svc/pipecd-server 9080
+```
+
+次の手順で動作を確認します。チュートリアルをすべて終えたら、両方のポート転送を Ctrl+C で停止し、
+`helm uninstall pipecd -n pipecd-tutorial` を実行します。クイックスタートのデータも削除されます。
 
 ## Confirmation
 
